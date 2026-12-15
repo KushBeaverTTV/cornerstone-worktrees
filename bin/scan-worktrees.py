@@ -17,6 +17,9 @@ CONFIG_FILE = os.path.join(
     "cornerstone-worktrees",
     "roots",
 )
+# Git must only read here: no optional index refresh, no credential prompts.
+GIT_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
+
 INTERESTING_PROCS = {
     "godot": "Godot",
     "claude": "Claude",
@@ -92,7 +95,7 @@ def probe_repo(entry_path, active_map):
     try:
         r = subprocess.run(
             ["git", "-C", entry_path, "status", "--porcelain=v2", "--branch"],
-            capture_output=True, text=True, timeout=2.0
+            capture_output=True, text=True, timeout=2.0, env=GIT_ENV
         )
         if r.returncode != 0:
             return None
@@ -120,7 +123,7 @@ def probe_repo(entry_path, active_map):
     try:
         t = subprocess.run(
             ["git", "-C", entry_path, "log", "-1", "--format=%ct"],
-            capture_output=True, text=True, timeout=1.5
+            capture_output=True, text=True, timeout=1.5, env=GIT_ENV
         )
         if t.returncode == 0 and t.stdout.strip().isdigit():
             last_commit = int(t.stdout.strip())
