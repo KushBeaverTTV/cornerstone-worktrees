@@ -70,8 +70,7 @@ The tests cover parsing and filtering of the scan results. They do not run git.
 ## Where this came from
 
 Part of the Cornerstone set of Omarchy shell plugins by Kush Beaver Productionz. The
-process names it tags are the coding tools the author runs; the list is in
-`bin/scan-worktrees.py`.
+process names it tags are listed in `bin/scan-worktrees.py`.
 
 ## Not finished
 
